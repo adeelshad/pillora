@@ -1,9 +1,21 @@
-import { Pill } from 'lucide-react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import { BottomNav } from './components';
+import { Pill, Settings as SettingsIcon } from 'lucide-react';
+import {
+  BrowserRouter,
+  NavLink,
+  Navigate,
+  Route,
+  Routes,
+} from 'react-router-dom';
+import {
+  BottomNav,
+  NotificationPromptCard,
+  ReminderBanner,
+} from './components';
+import { useReminders } from './hooks';
 import { AddMedicine } from './pages/AddMedicine';
 import { Medicines } from './pages/Medicines';
 import { Report } from './pages/Report';
+import { Settings } from './pages/Settings';
 import { Today } from './pages/Today';
 
 export function App() {
@@ -12,6 +24,19 @@ export function App() {
     month: 'long',
     day: 'numeric',
   });
+
+  const {
+    activeAlerts,
+    remindersEnabled,
+    setRemindersEnabled,
+    permissionStatus,
+    shouldShowPermissionPrompt,
+    dismissPrompt,
+    requestPermission,
+    markAlertTaken,
+    snoozeAlert,
+    sendTestReminder,
+  } = useReminders();
 
   return (
     <BrowserRouter>
@@ -24,7 +49,7 @@ export function App() {
         </a>
 
         <header className="bg-white border-b border-slate-300 sticky top-0 z-30">
-          <div className="max-w-2xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+          <div className="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
               <span
                 className="w-10 h-10 rounded-xl bg-teal-700 text-white flex items-center justify-center shrink-0"
@@ -32,26 +57,67 @@ export function App() {
               >
                 <Pill className="w-6 h-6" />
               </span>
-              <span className="text-xl font-extrabold tracking-tight text-slate-900">
-                Pillora
-              </span>
+              <div className="flex flex-col">
+                <span className="text-xl font-extrabold tracking-tight text-slate-900 leading-tight">
+                  Pillora
+                </span>
+                <span className="text-xs font-semibold text-slate-700">
+                  {todayLabel}
+                </span>
+              </div>
             </div>
-            <p className="text-sm font-semibold text-slate-700 text-right">
-              {todayLabel}
-            </p>
+
+            <NavLink
+              to="/settings"
+              className={({ isActive }) =>
+                `inline-flex items-center gap-2 min-h-12 min-w-12 px-3.5 py-2 rounded-xl border-2 text-base font-bold transition-colors ${
+                  isActive
+                    ? 'bg-teal-50 text-teal-900 border-teal-700'
+                    : 'bg-white text-slate-900 border-slate-300 hover:bg-slate-100'
+                }`
+              }
+            >
+              <SettingsIcon className="w-5 h-5 shrink-0" aria-hidden="true" />
+              <span>Help</span>
+            </NavLink>
           </div>
         </header>
+
+        <ReminderBanner
+          alerts={activeAlerts}
+          onTaken={(alert) => void markAlertTaken(alert)}
+          onSnooze={snoozeAlert}
+        />
 
         <main
           id="main-content"
           className="flex-1 w-full max-w-2xl mx-auto px-4 pt-6 pb-28"
         >
+          {shouldShowPermissionPrompt ? (
+            <NotificationPromptCard
+              onTurnOn={() => void requestPermission()}
+              onDismiss={dismissPrompt}
+            />
+          ) : null}
+
           <Routes>
             <Route path="/" element={<Today />} />
             <Route path="/medicines" element={<Medicines />} />
             <Route path="/medicines/:id/edit" element={<AddMedicine />} />
             <Route path="/add" element={<AddMedicine />} />
             <Route path="/report" element={<Report />} />
+            <Route
+              path="/settings"
+              element={
+                <Settings
+                  remindersEnabled={remindersEnabled}
+                  onToggleReminders={setRemindersEnabled}
+                  permissionStatus={permissionStatus}
+                  onRequestPermission={requestPermission}
+                  onSendTestReminder={sendTestReminder}
+                />
+              }
+            />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>

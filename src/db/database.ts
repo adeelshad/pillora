@@ -12,6 +12,20 @@ export class PilloraDatabase extends Dexie {
       doseLogs:
         '++id, medicineId, scheduledAt, status, [medicineId+scheduledAt]',
     });
+    this.version(2)
+      .stores({
+        medicines: '++id, name, startDate, endDate',
+        doseLogs:
+          '++id, medicineId, scheduledAt, status, [medicineId+scheduledAt]',
+      })
+      .upgrade((tx) =>
+        tx
+          .table('doseLogs')
+          .toCollection()
+          .modify(() => {
+            // Preserve all existing dose logs; remindedAt remains optional/undefined until reminded.
+          }),
+      );
   }
 }
 

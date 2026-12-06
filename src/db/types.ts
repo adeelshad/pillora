@@ -23,4 +23,6 @@ export interface DoseLog {
   status: DoseStatus;
   /** Actual time marked taken as an ISO 8601 string. */
   takenAt?: string;
+  /** Time when a reminder was triggered for this dose as an ISO 8601 string. */
+  remindedAt?: string;
 }

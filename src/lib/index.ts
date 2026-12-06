@@ -7,6 +7,16 @@ export {
 } from './date';
 export type { TimePeriod } from './date';
 export {
+  getNotificationPermissionState,
+  isDoseDueForReminder,
+  loadPromptDismissed,
+  loadRemindersEnabled,
+  savePromptDismissed,
+  saveRemindersEnabled,
+  sendBrowserNotification,
+} from './reminders';
+export type { NotificationPermissionState } from './reminders';
+export {
   ensureDoseLogsForDate,
   generateDoseEntriesForDate,
   getEffectiveDoseStatus,
