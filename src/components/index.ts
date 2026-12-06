@@ -15,5 +15,7 @@ export { FormField } from './FormField';
 export type { FormFieldProps } from './FormField';
 export { NotificationPromptCard } from './NotificationPromptCard';
 export type { NotificationPromptCardProps } from './NotificationPromptCard';
+export { PwaStatusBanners } from './PwaStatusBanners';
+export type { PwaStatusBannersProps } from './PwaStatusBanners';
 export { ReminderBanner } from './ReminderBanner';
 export type { ReminderBannerProps } from './ReminderBanner';

@@ -1,4 +1,5 @@
 import { Pill, Settings as SettingsIcon } from 'lucide-react';
+import { useState } from 'react';
 import {
   BrowserRouter,
   NavLink,
@@ -6,17 +7,29 @@ import {
   Route,
   Routes,
 } from 'react-router-dom';
+import { useRegisterSW } from 'virtual:pwa-register/react';
 import {
   BottomNav,
   NotificationPromptCard,
+  PwaStatusBanners,
   ReminderBanner,
 } from './components';
-import { useReminders } from './hooks';
+import { useOnlineStatus, usePwaInstall, useReminders } from './hooks';
 import { AddMedicine } from './pages/AddMedicine';
 import { Medicines } from './pages/Medicines';
 import { Report } from './pages/Report';
 import { Settings } from './pages/Settings';
 import { Today } from './pages/Today';
+
+const OFFLINE_READY_DISMISSED_KEY = 'pillora_offline_ready_dismissed';
+
+function loadOfflineReadyDismissed(): boolean {
+  try {
+    return window.localStorage.getItem(OFFLINE_READY_DISMISSED_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
 
 export function App() {
   const todayLabel = new Date().toLocaleDateString(undefined, {
@@ -24,6 +37,28 @@ export function App() {
     month: 'long',
     day: 'numeric',
   });
+
+  const isOnline = useOnlineStatus();
+  const { canInstall, isInstalled, promptInstall } = usePwaInstall();
+  const [offlineReadyDismissed, setOfflineReadyDismissed] = useState<boolean>(
+    () => loadOfflineReadyDismissed(),
+  );
+
+  const {
+    needRefresh: [needRefresh],
+    offlineReady: [offlineReady, setOfflineReady],
+    updateServiceWorker,
+  } = useRegisterSW();
+
+  const dismissOfflineReady = () => {
+    setOfflineReady(false);
+    setOfflineReadyDismissed(true);
+    try {
+      window.localStorage.setItem(OFFLINE_READY_DISMISSED_KEY, 'true');
+    } catch {
+      // Ignore storage errors
+    }
+  };
 
   const {
     activeAlerts,
@@ -83,6 +118,14 @@ export function App() {
           </div>
         </header>
 
+        <PwaStatusBanners
+          isOnline={isOnline}
+          needRefresh={needRefresh}
+          showOfflineReady={offlineReady && !offlineReadyDismissed}
+          onUpdateApp={() => void updateServiceWorker(true)}
+          onDismissOfflineReady={dismissOfflineReady}
+        />
+
         <ReminderBanner
           alerts={activeAlerts}
           onTaken={(alert) => void markAlertTaken(alert)}
@@ -115,6 +158,9 @@ export function App() {
                   permissionStatus={permissionStatus}
                   onRequestPermission={requestPermission}
                   onSendTestReminder={sendTestReminder}
+                  canInstall={canInstall}
+                  isInstalled={isInstalled}
+                  onInstallApp={promptInstall}
                 />
               }
             />

@@ -3,8 +3,10 @@ import {
   Bell,
   BellOff,
   CheckCircle2,
+  Download,
   Info,
   Send,
+  Smartphone,
 } from 'lucide-react';
 import { useState } from 'react';
 import { BigButton, Card } from '../components';
@@ -16,6 +18,9 @@ export interface SettingsProps {
   permissionStatus: NotificationPermissionState;
   onRequestPermission: () => Promise<NotificationPermissionState>;
   onSendTestReminder: () => Promise<boolean>;
+  canInstall: boolean;
+  isInstalled: boolean;
+  onInstallApp: () => Promise<boolean>;
 }
 
 function getPermissionSummary(status: NotificationPermissionState): {
@@ -61,6 +66,9 @@ export function Settings({
   permissionStatus,
   onRequestPermission,
   onSendTestReminder,
+  canInstall,
+  isInstalled,
+  onInstallApp,
 }: SettingsProps) {
   const [testFeedback, setTestFeedback] = useState<string | null>(null);
   const permissionInfo = getPermissionSummary(permissionStatus);
@@ -177,6 +185,49 @@ export function Settings({
             {testFeedback}
           </p>
         ) : null}
+      </Card>
+
+      <Card className="flex flex-col gap-4">
+        <div className="flex items-center gap-2 text-slate-900">
+          <Smartphone
+            className="w-6 h-6 text-teal-800 shrink-0"
+            aria-hidden="true"
+          />
+          <h2 className="text-xl font-bold">Install Pillora on your device</h2>
+        </div>
+
+        {isInstalled ? (
+          <p className="text-base font-semibold text-emerald-900 bg-emerald-50 border border-emerald-300 rounded-xl px-4 py-3">
+            Pillora is already installed on this device.
+          </p>
+        ) : (
+          <>
+            {canInstall ? (
+              <div>
+                <BigButton
+                  size="md"
+                  icon={<Download className="w-5 h-5" />}
+                  onClick={() => void onInstallApp()}
+                >
+                  Install Pillora
+                </BigButton>
+              </div>
+            ) : null}
+
+            <div className="flex flex-col gap-2 text-base text-slate-800">
+              <p>
+                <strong>iPhone or iPad (Safari):</strong> Tap the{' '}
+                <strong>Share</strong> button at the bottom of the screen, then
+                tap <strong>Add to Home Screen</strong>.
+              </p>
+              <p>
+                <strong>Android or Desktop Chrome:</strong> Tap{' '}
+                <strong>Install Pillora</strong> above (or open the browser menu
+                and choose <strong>Install app</strong>).
+              </p>
+            </div>
+          </>
+        )}
       </Card>
 
       <Card className="flex flex-col gap-3 bg-slate-100/70">

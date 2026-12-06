@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Pillora logo">
+  <rect width="512" height="512" rx="112" fill="#0f766e" />
+  <g transform="translate(256 256) rotate(-35)">
+    <rect
+      x="-150"
+      y="-72"
+      width="300"
+      height="144"
+      rx="72"
+      fill="#ffffff"
+    />
+    <path
+      d="M 0 -72 H 78 A 72 72 0 0 1 78 72 H 0 Z"
+      fill="#99f6e4"
+    />
+    <rect
+      x="-150"
+      y="-72"
+      width="300"
+      height="144"
+      rx="72"
+      fill="none"
+      stroke="#134e4a"
+      stroke-width="12"
+    />
+    <line
+      x1="0"
+      y1="-72"
+      x2="0"
+      y2="72"
+      stroke="#134e4a"
+      stroke-width="12"
+    />
+  </g>
+</svg>
