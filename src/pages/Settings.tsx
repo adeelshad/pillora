@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import { BigButton, Card } from '../components';
+import { useDocumentTitle } from '../hooks';
 import type { NotificationPermissionState } from '../lib';
 
 export interface SettingsProps {
@@ -70,6 +71,7 @@ export function Settings({
   isInstalled,
   onInstallApp,
 }: SettingsProps) {
+  useDocumentTitle('Settings & Help');
   const [testFeedback, setTestFeedback] = useState<string | null>(null);
   const permissionInfo = getPermissionSummary(permissionStatus);
 

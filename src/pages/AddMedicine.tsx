@@ -10,6 +10,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { BigButton, Card, FormField } from '../components';
 import { db } from '../db';
+import { useDocumentTitle } from '../hooks';
 import { toLocalDateKey } from '../lib';
 
 const DAYS_OF_WEEK = [
@@ -34,12 +35,13 @@ interface FormErrors {
 }
 
 const INPUT_BASE_CLASS =
-  'w-full min-h-12 rounded-xl border-2 border-slate-400 bg-white px-4 py-3 text-lg text-slate-900 placeholder:text-slate-500';
+  'w-full min-h-12 rounded-xl border-2 border-slate-400 bg-white px-4 py-3 text-lg text-slate-900 placeholder:text-slate-600';
 
 export function AddMedicine() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const isEditMode = Boolean(id);
+  useDocumentTitle(isEditMode ? 'Edit Medicine' : 'Add Medicine');
   const parsedId = id ? Number(id) : null;
   const isValidEditId =
     parsedId !== null && Number.isInteger(parsedId) && parsedId > 0;
@@ -437,7 +439,7 @@ export function AddMedicine() {
               </button>
             </div>
 
-            <div className="grid grid-cols-4 sm:grid-cols-7 gap-2">
+            <div className="grid grid-cols-3 sm:grid-cols-7 gap-2">
               {DAYS_OF_WEEK.map((day) => {
                 const selected = daysOfWeek.includes(day.value);
                 return (
@@ -537,7 +539,7 @@ export function AddMedicine() {
               onChange={(e) => setNotes(e.target.value)}
               aria-describedby="medicine-notes-hint"
               placeholder="Any helpful instructions..."
-              className="w-full rounded-xl border-2 border-slate-400 bg-white px-4 py-3 text-lg text-slate-900 placeholder:text-slate-500"
+              className="w-full rounded-xl border-2 border-slate-400 bg-white px-4 py-3 text-lg text-slate-900 placeholder:text-slate-600"
             />
           </FormField>
 

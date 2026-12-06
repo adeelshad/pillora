@@ -12,6 +12,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { BigButton, Card, ConfirmDialog, EmptyState } from '../components';
 import { db, type Medicine } from '../db';
+import { useDocumentTitle } from '../hooks';
 import { formatTimeDisplay } from '../lib';
 
 const DAY_LABELS: Record<number, string> = {
@@ -34,6 +35,7 @@ function formatDaysSummary(days: number[]): string {
 }
 
 export function Medicines() {
+  useDocumentTitle('My Medicines');
   const navigate = useNavigate();
   const [medicineToDelete, setMedicineToDelete] = useState<Medicine | null>(
     null,

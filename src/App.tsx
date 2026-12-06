@@ -1,12 +1,6 @@
 import { Pill, Settings as SettingsIcon } from 'lucide-react';
 import { useState } from 'react';
-import {
-  BrowserRouter,
-  NavLink,
-  Navigate,
-  Route,
-  Routes,
-} from 'react-router-dom';
+import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom';
 import { useRegisterSW } from 'virtual:pwa-register/react';
 import {
   BottomNav,
@@ -17,6 +11,7 @@ import {
 import { useOnlineStatus, usePwaInstall, useReminders } from './hooks';
 import { AddMedicine } from './pages/AddMedicine';
 import { Medicines } from './pages/Medicines';
+import { NotFound } from './pages/NotFound';
 import { Report } from './pages/Report';
 import { Settings } from './pages/Settings';
 import { Today } from './pages/Today';
@@ -96,7 +91,7 @@ export function App() {
                 <span className="text-xl font-extrabold tracking-tight text-slate-900 leading-tight">
                   Pillora
                 </span>
-                <span className="text-xs font-semibold text-slate-700">
+                <span className="text-sm font-semibold text-slate-700">
                   {todayLabel}
                 </span>
               </div>
@@ -134,7 +129,8 @@ export function App() {
 
         <main
           id="main-content"
-          className="flex-1 w-full max-w-2xl mx-auto px-4 pt-6 pb-28"
+          tabIndex={-1}
+          className="flex-1 w-full max-w-2xl mx-auto px-4 pt-6 pb-28 focus:outline-none"
         >
           {shouldShowPermissionPrompt ? (
             <NotificationPromptCard
@@ -164,7 +160,7 @@ export function App() {
                 />
               }
             />
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
 

@@ -19,6 +19,7 @@ import {
 } from 'recharts';
 import { BigButton, Card, EmptyState } from '../components';
 import { db, type DoseLog, type Medicine } from '../db';
+import { useDocumentTitle } from '../hooks';
 import {
   buildWeeklyReport,
   getLocalDayBoundsIso,
@@ -26,6 +27,7 @@ import {
 } from '../lib';
 
 export function Report() {
+  useDocumentTitle('Weekly Report');
   const navigate = useNavigate();
   const [queryError, setQueryError] = useState<string | null>(null);
   const [now] = useState(() => new Date());

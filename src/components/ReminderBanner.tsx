@@ -39,9 +39,9 @@ export function ReminderBanner({
                         ? 'Test reminder'
                         : 'Time for your medicine'}
                     </p>
-                    <h2 className="text-xl font-bold text-slate-900">
+                    <p className="text-xl font-bold text-slate-900">
                       {alert.medicineName}
-                    </h2>
+                    </p>
                     <p className="text-base font-semibold text-slate-800">
                       {alert.dosage} &bull;{' '}
                       {formatTimeDisplay(alert.scheduledAt)}

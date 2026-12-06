@@ -17,6 +17,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { BigButton, Card, ConfirmDialog, EmptyState } from '../components';
 import { db, type DoseLog, type DoseStatus, type Medicine } from '../db';
+import { useDocumentTitle } from '../hooks';
 import {
   ensureDoseLogsForDate,
   formatTimeDisplay,
@@ -70,6 +71,7 @@ function StatusBadge({ status }: { status: DoseStatus }) {
 }
 
 export function Today() {
+  useDocumentTitle('Today');
   const navigate = useNavigate();
   const [now, setNow] = useState(() => new Date());
   const todayKey = toLocalDateKey(now);

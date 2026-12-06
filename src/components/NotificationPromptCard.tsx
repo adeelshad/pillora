@@ -21,9 +21,9 @@ export function NotificationPromptCard({
           <Bell className="w-6 h-6" />
         </div>
         <div className="flex flex-col gap-1">
-          <h2 className="text-xl font-bold text-slate-900">
+          <p className="text-xl font-bold text-slate-900">
             Pillora can remind you when it&apos;s time for your medicine
-          </h2>
+          </p>
           <p className="text-base text-slate-700">
             Allow notifications so you see a gentle alert on your screen while
             Pillora is open or in the background.
