@@ -16,6 +16,8 @@ export {
   sendBrowserNotification,
 } from './reminders';
 export type { NotificationPermissionState } from './reminders';
+export { buildWeeklyReport } from './report';
+export type { DailyReportRow, MissedDoseItem, WeeklyReport } from './report';
 export {
   ensureDoseLogsForDate,
   generateDoseEntriesForDate,
