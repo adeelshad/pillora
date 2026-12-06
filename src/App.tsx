@@ -49,6 +49,7 @@ export function App() {
           <Routes>
             <Route path="/" element={<Today />} />
             <Route path="/medicines" element={<Medicines />} />
+            <Route path="/medicines/:id/edit" element={<AddMedicine />} />
             <Route path="/add" element={<AddMedicine />} />
             <Route path="/report" element={<Report />} />
             <Route path="*" element={<Navigate to="/" replace />} />
