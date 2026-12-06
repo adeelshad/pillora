@@ -14,3 +14,5 @@ export {
   MISSED_THRESHOLD_MS,
 } from './schedule';
 export type { ScheduledDoseEntry } from './schedule';
+export { formatTodayProgressText, summarizeTodayDoses } from './today';
+export type { EnrichedDose, TodayDosesSummary } from './today';
